@@ -1,0 +1,24 @@
+<template data-rf-member-groups data-mode="<%= mode %>" data-toggle="<%= toggle ? '1' : '0' %>"
+          data-url="<%= friendly_member_mode_preferences_path %>"
+          data-label="<%= l(:label_friendly_member_mode) %>"
+          data-all="<%= l(:label_friendly_member_mode_all) %>"
+          data-groups="<%= l(:label_friendly_member_mode_groups) %>"
+          data-error="<%= l(:label_friendly_member_mode_error) %>">
+<% rows.each do |row| %>
+<% last = row[:groups].size + row[:users].size - 1
+   parts = row[:groups].each_with_index.map do |entry, i|
+     dom_id = "rf-mm-#{entry[:group].id}-#{row[:role].id}"
+     content_tag(:span, class: 'rf-mm-group') do
+       content_tag(:button, "#{entry[:group].name} (#{entry[:users].size})",
+                   type: 'button', class: 'rf-mm-toggle',
+                   'aria-expanded': 'false', 'aria-controls': dom_id) +
+         (i < last ? ',' : '') +
+         content_tag(:span, safe_join(entry[:users].map { |u| link_to_principal(u) }, ', '),
+                     class: 'rf-mm-members', id: dom_id, hidden: true)
+     end
+   end
+   offset = row[:groups].size
+   parts += row[:users].each_with_index.map { |u, i| link_to_principal(u, class: u.is_a?(Group) ? 'icon icon-group' : nil) + (offset + i < last ? ',' : '') } %>
+<p><span class="label"><%= row[:role] %>:</span> <%= safe_join(parts, ' ') %></p>
+<% end %>
+</template>

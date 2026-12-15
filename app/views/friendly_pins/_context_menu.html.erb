@@ -1,0 +1,6 @@
+<% if can_pin -%>
+  <li class="friendly-pin-menu"><%= link_to sprite_icon('pin', l(:button_friendly_pin), plugin: :redmine_friendly_support), friendly_pins_path(ids: ids, back_url: back), method: :post, class: 'icon' %></li>
+<% end -%>
+<% if can_unpin -%>
+  <li class="friendly-pin-menu"><%= link_to sprite_icon('pin', l(:button_friendly_unpin), plugin: :redmine_friendly_support), friendly_pins_path(ids: ids, back_url: back), method: :delete, class: 'icon' %></li>
+<% end -%>

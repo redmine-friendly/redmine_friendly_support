@@ -1,0 +1,28 @@
+/* Calendar "Due dates only" toggle (setting calendar_start_chips). Uses
+   Friendly theme tokens when present, plain fallbacks otherwise. */
+html.rfs-due-only .cal div.issue.rfs-cal-start { display: none; }
+html.rfs-due-only p.legend.cal > span.starting:not(.ending) { display: none; }
+@media (max-width: 899px) {
+  html.rfs-due-only .cal li.calbody.rfs-cal-only-start:not(.today) { display: none; }
+}
+.rfs-cal-dueonly-bar { margin: 0 0 10px; }
+button.rfs-cal-dueonly {
+  display: inline-flex; align-items: center; height: 30px; padding: 0 12px;
+  border: 1px solid var(--rf-border, #d0d7de); border-radius: 7px;
+  background: var(--rf-surface, #fff); color: var(--rf-text-2, #505050);
+  font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
+}
+button.rfs-cal-dueonly:hover { border-color: var(--rf-accent, #4f46e5); color: var(--rf-accent, #4f46e5); }
+button.rfs-cal-dueonly[aria-pressed="true"] {
+  background: var(--rf-accent-soft, #eef2ff); border-color: var(--rf-accent, #4f46e5);
+  color: var(--rf-accent, #4f46e5);
+}
+button.rfs-cal-dueonly[aria-busy="true"] { cursor: progress; }
+button.rfs-cal-dueonly:focus-visible { outline: 2px solid var(--rf-accent, #4f46e5); outline-offset: 2px; }
+.rfs-cal-toast.rfs-cal-toast--error {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 10001;
+  max-width: calc(100% - 32px); padding: 10px 16px; border-radius: 10px;
+  background: var(--rf-err-bg, #fee2e2); color: var(--rf-err-fg, #b91c1c);
+  border: 1px solid var(--rf-err-border, #fecaca); font-size: 13px; line-height: 1.4;
+  box-shadow: var(--rf-shadow-float, 0 12px 34px rgba(16, 20, 34, .14));
+}

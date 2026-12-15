@@ -1,0 +1,2 @@
+<% list = RedmineFriendlySupport::MyPageDueList.new(key, settings) -%>
+<%= render partial: 'my/blocks/issues', locals: { query: list.query, issues: list.issues, block: block } %>

@@ -1,0 +1,20 @@
+# Changelog
+
+The format follows [Keep a Changelog](https://keepachangelog.com/), versions follow [SemVer](https://semver.org/). Until 1.0.0 the endpoints and markup may still change.
+
+## [Unreleased]
+
+## [0.25.0] - 2026-10-27
+
+First public release.
+
+- Quick issue popup and inline "add issue" row.
+- Issue detail drawer with comments.
+- Inline editing in the issue list, in the drawer and on the issue page.
+- Quick comment box on the issue page and a two-column issue page layout.
+- Live search in the header.
+- Pinned issues with a My page block, an issue list filter and a context menu entry.
+- My page blocks: count tiles and due lists, default layout for new users.
+- Project overview: issue tiles by status, subproject counts, members by group.
+- Calendar: drag and drop of start and due dates, "due dates only" toggle.
+- Default due date for new issues and a configurable home page after sign-in.

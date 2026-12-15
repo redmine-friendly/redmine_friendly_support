@@ -1,0 +1,47 @@
+<div class="rf-drawer-inner" data-issue-id="<%= @issue.id %>" data-lock-version="<%= @issue.lock_version %>">
+  <div class="rf-drawer-head">
+    <%= friendly_drawer_field(@issue, 'status_id') %>
+    <div class="rf-drawer-head-actions">
+      <% if RedmineFriendlySupport::PinnedIssues.enabled? && User.current.logged? -%>
+        <%= render 'friendly_pins/toggle', issue: @issue, pinned: RedmineFriendlySupport::PinnedIssues.pinned?(User.current, @issue), back_url: issue_path(@issue) %>
+      <% end -%>
+      <a class="rf-drawer-edit" href="<%= edit_issue_path(@issue) %>"><%= l(:label_friendly_drawer_edit) %></a>
+      <a class="rf-drawer-open-full" href="<%= issue_path(@issue) %>"><%= l(:label_friendly_drawer_open_full) %></a>
+      <button type="button" class="rf-drawer-close" aria-label="<%= l(:label_friendly_drawer_close) %>">&times;</button>
+    </div>
+  </div>
+
+  <%# Only this middle region scrolls; the head above and the composer below stay
+      pinned so the comment box is always reachable, however long the content. %>
+  <div class="rf-drawer-scroll">
+    <%= friendly_drawer_field(@issue, 'subject') %>
+
+    <div class="rf-drawer-cards">
+      <div class="rf-drawer-card">
+        <div class="rf-drawer-card-label"><%= l(:label_friendly_drawer_assigned_to) %></div>
+        <%= friendly_drawer_field(@issue, 'assigned_to_id') %>
+      </div>
+      <div class="rf-drawer-card">
+        <div class="rf-drawer-card-label"><%= l(:label_friendly_drawer_due_date) %></div>
+        <%= friendly_drawer_field(@issue, 'due_date') %>
+      </div>
+    </div>
+
+    <div class="rf-drawer-section">
+      <div class="rf-drawer-section-label"><%= l(:label_friendly_drawer_description) %></div>
+      <%= friendly_drawer_field(@issue, 'description') %>
+    </div>
+
+    <%= render 'checklist' %>
+
+    <%= render 'journals' %>
+  </div>
+
+  <% if @issue.notes_addable?(User.current) %>
+    <form class="rf-drawer-composer" data-update-url="<%= issue_path(@issue) %>">
+      <%= hidden_field_tag :authenticity_token, form_authenticity_token, id: nil %>
+      <textarea name="issue[notes]" placeholder="<%= l(:label_friendly_drawer_comment_placeholder) %>"></textarea>
+      <button type="submit" class="rf-drawer-send"><%= l(:label_friendly_drawer_comment_submit) %></button>
+    </form>
+  <% end %>
+</div>

@@ -1,0 +1,1 @@
+<%= content_tag :span, issue.status.name, { class: "rf-drawer-badge rf-status-#{issue.status_id}", 'data-rf-slot' => 'status_id' }.merge(friendly_inline_attrs(issue, 'status_id')) %>

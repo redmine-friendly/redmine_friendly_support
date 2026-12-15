@@ -1,0 +1,11 @@
+<% pin_label = l(:button_friendly_pin) -%>
+<% unpin_label = l(:button_friendly_unpin) -%>
+<% label = pinned ? unpin_label : pin_label -%>
+<%= button_to friendly_pin_path(issue),
+      method: (pinned ? :delete : :post),
+      params: { back_url: back_url },
+      form: { class: 'friendly-pin-toggle',
+              data: { issue_id: issue.id, pin_label: pin_label, unpin_label: unpin_label } },
+      class: 'friendly-pin-button' + (pinned ? ' friendly-pin-on' : ''),
+      title: label,
+      aria: { pressed: pinned.to_s } do %><span class="friendly-pin-icon" aria-hidden="true"></span><span class="friendly-pin-label"><%= label %></span><% end %>

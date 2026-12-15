@@ -1,0 +1,56 @@
+/* Functional styles for the quick-issue popup only: overlay positioning,
+   stacking order and scroll lock. Visual look (card styling, colors,
+   spacing, typography) comes from the theme's own stylesheet -- see the
+   friendly_friendly_theme Task 9 work. Keep this file ASCII-only. */
+
+#rf-quick-issue {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+#rf-quick-issue .rf-qi-modal {
+  position: relative;
+  z-index: 10001;
+  max-height: 90vh;
+  max-width: 90vw;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+#rf-quick-issue [hidden] {
+  display: none;
+}
+
+html.rf-qi-scroll-lock,
+body.rf-qi-scroll-lock {
+  overflow: hidden;
+}
+
+#rf-quick-issue .rf-qi-field textarea#rf-qi-checklist {
+  min-height: 0;
+  max-height: 200px;
+  resize: none;
+  overflow-y: auto;
+  line-height: 20px;
+  border-style: dashed;
+  background: transparent;
+}
+
+#rf-quick-issue .rf-qi-field textarea#rf-qi-checklist:focus {
+  border-style: solid;
+}
+
+#rf-quick-issue .rf-qi-mode-personal .rf-qi-issue-only,
+#rf-quick-issue .rf-qi-modal:not(.rf-qi-mode-personal) .rf-qi-personal-only {
+  display: none;
+}

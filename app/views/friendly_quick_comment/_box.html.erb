@@ -1,0 +1,27 @@
+<% order = User.current.wants_comments_in_reverse_order? ? 'desc' : 'asc' -%>
+<div id="rfs-quick-comment" class="rfs-qc"
+     data-order="<%= order %>"
+     data-error="<%= l(:text_friendly_quick_comment_error) %>"
+     data-discard="<%= l(:text_friendly_quick_comment_discard) %>">
+  <button type="button" class="rfs-qc-trigger" aria-controls="rfs-qc-form" aria-expanded="false"><%= l(:label_friendly_quick_comment_placeholder) %></button>
+  <%= form_tag issue_path(issue), method: :patch, id: 'rfs-qc-form',
+                 data: (issue.attachments_addable? ? { redmine_attachments: '' } : {}) do %>
+    <div class="rfs-qc-editor">
+      <label class="rfs-qc-label" for="rfs_qc_notes"><%= l(:label_friendly_quick_comment) %></label>
+      <%= text_area_tag 'issue[notes]', '', id: 'rfs_qc_notes', class: 'wiki-edit', rows: 3,
+            data: { auto_complete: true } %>
+      <%= wikitoolbar_for 'rfs_qc_notes' %>
+      <%= heads_for_auto_complete(issue.project) %>
+      <% if User.current.allowed_to?(:set_notes_private, issue.project) %>
+        <label class="rfs-qc-private"><%= check_box_tag 'issue[private_notes]', '1', false, id: 'rfs_qc_private' %> <%= l(:label_friendly_quick_comment_private) %></label>
+      <% end %>
+      <div class="rfs-qc-actions">
+        <span class="rfs-qc-hint"><%= l(:label_friendly_quick_comment_hint) %></span>
+        <button type="button" class="rfs-qc-cancel"><%= l(:label_friendly_quick_comment_cancel) %></button>
+        <button type="submit" class="rfs-qc-submit"><%= l(:label_friendly_quick_comment_submit) %></button>
+      </div>
+    </div>
+  <% end %>
+  <%= stylesheet_link_tag 'friendly_quick_comment', plugin: :redmine_friendly_support %>
+  <%= javascript_include_tag 'friendly_quick_comment', plugin: :redmine_friendly_support %>
+</div>

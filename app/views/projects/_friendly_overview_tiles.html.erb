@@ -1,0 +1,17 @@
+<%# app/views/projects/_friendly_overview_tiles.html.erb %>
+<section class="rf-ov-card" data-rf-ov-extra aria-labelledby="rf-ov-tiles-head">
+  <h3 class="rf-ov-card-head" id="rf-ov-tiles-head"><%= l(:label_friendly_overview_heading) %></h3>
+  <ul class="rf-ov-tiles">
+    <% tiles.each do |tile| %>
+      <% label = tile[:overdue] ? l(:label_friendly_overview_overdue) : tile[:label] %>
+      <li>
+        <%= link_to project_issues_path(project, tile[:query_params]),
+              class: "rf-ov-tile#{' rf-ov-tile--overdue' if tile[:overdue]}",
+              'aria-label' => "#{label}: #{tile[:count]}" do %>
+          <span class="rf-ov-tile__value"><%= tile[:count] %></span>
+          <span class="rf-ov-tile__label"><%= label %></span>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+</section>

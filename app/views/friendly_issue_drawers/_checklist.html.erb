@@ -1,0 +1,37 @@
+<% if @checklist.any? || @checklist_can_add %>
+  <% entries = @checklist.reject { |i| i[:section] } %>
+  <% done = entries.count { |i| i[:checked] } %>
+  <% editable = @checklist_can_add %>
+  <% toggle_url_template = friendly_issue_drawer_toggle_checklist_path(id: @issue.id, item_id: 1).sub(%r{/1/toggle\z}, '/__ITEM__/toggle') %>
+  <div class="rf-drawer-section rf-drawer-checklist<%= ' rf-drawer-checklist--editable' if editable %>"
+       data-toggle-url-template="<%= toggle_url_template %>"
+       <% if editable %>data-add-url="<%= friendly_issue_drawer_checklist_path(id: @issue.id) %>"
+       data-item-url-template="<%= friendly_issue_drawer_checklist_item_path(id: @issue.id, item_id: 1).sub(%r{/1\z}, '/__ITEM__') %>"
+       data-reorder-url="<%= friendly_issue_drawer_reorder_checklist_path(id: @issue.id) %>"<% end %>>
+    <div class="rf-drawer-section-label">
+      <%= l(:label_friendly_drawer_checklist) %><% if entries.any? %> &middot; <%= done %> / <%= entries.size %><% end %>
+    </div>
+    <% @checklist.each do |item| %>
+      <% classes = ['rf-check-item', ('rf-check-item--section' if item[:section]), ('rf-check-item--done' if item[:checked])].compact.join(' ') %>
+      <%= content_tag(editable ? :div : :label, class: classes, data: { item_id: item[:id] }, draggable: (editable ? 'true' : nil)) do %>
+        <% if editable %><span class="rf-check-handle" aria-hidden="true">&#x2807;</span><% end %>
+        <% unless item[:section] %>
+          <input type="checkbox" class="rf-check-toggle" aria-label="<%= item[:subject] %>" <%= 'checked' if item[:checked] %>
+                 <%= 'disabled' unless item[:togglable] %>>
+        <% end %>
+        <% if editable %>
+          <span class="rf-check-label" tabindex="0" title="<%= l(:label_friendly_drawer_checklist_rename) %>"><%= item[:subject] %></span>
+          <button type="button" class="rf-check-del" aria-label="<%= l(:label_friendly_drawer_checklist_delete) %>: <%= item[:subject] %>">&times;</button>
+        <% else %>
+          <span class="rf-check-label"><%= item[:subject] %></span>
+        <% end %>
+      <% end %>
+    <% end %>
+    <% if editable %>
+      <textarea class="rf-check-add" rows="1" maxlength="<%= RedmineFriendlySupport::ChecklistSource::MAX_TEXT %>"
+                placeholder="<%= l(:label_friendly_drawer_checklist_add) %>"
+                aria-label="<%= l(:label_friendly_drawer_checklist_add) %>"></textarea>
+      <div class="rf-check-add-error" hidden></div>
+    <% end %>
+  </div>
+<% end %>

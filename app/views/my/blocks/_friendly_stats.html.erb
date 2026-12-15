@@ -1,0 +1,13 @@
+<%# My Page stat tiles. Discovered by core via the file name (block id =
+    "friendly_stats"). Markup only; the theme styles .rf-mypage-stats. %>
+<% if RedmineFriendlySupport.mypage_stats? -%>
+<div class="rf-mypage-stats">
+  <% RedmineFriendlySupport::MyPageStats.new.tiles.each do |tile| -%>
+    <%= link_to issues_path(tile[:query_params]),
+          class: "rf-stat-tile rf-stat-tile--#{tile[:key].to_s.dasherize}" do %>
+      <span class="rf-stat-tile__value"><%= tile[:count] %></span>
+      <span class="rf-stat-tile__label"><%= l("label_friendly_mypage_#{tile[:key]}") %></span>
+    <% end %>
+  <% end -%>
+</div>
+<% end -%>

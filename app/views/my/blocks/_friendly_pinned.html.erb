@@ -1,0 +1,4 @@
+<% if RedmineFriendlySupport::PinnedIssues.enabled? && User.current.logged? -%>
+<% list = RedmineFriendlySupport::MyPagePinnedList.new(settings) -%>
+<%= render partial: 'my/blocks/issues', locals: { query: list.query, issues: list.issues, block: block } %>
+<% end -%>

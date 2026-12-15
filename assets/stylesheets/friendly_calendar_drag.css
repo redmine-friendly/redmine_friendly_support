@@ -1,0 +1,27 @@
+/* Calendar drag and drop (setting calendar_drag). Uses Friendly theme tokens
+   when present, plain fallbacks otherwise (works with any theme). */
+.cal div.issue.rfs-cal-draggable { cursor: grab; }
+.cal div.issue.rfs-cal-draggable:active { cursor: grabbing; }
+.cal div.issue.rfs-cal-dragging { opacity: .45; }
+.cal div.issue.rfs-cal-saving { opacity: .6; pointer-events: none; }
+.cal li.calbody.rfs-cal-drop {
+  background: var(--rf-accent-soft, #eef2ff) !important;
+  box-shadow: inset 0 0 0 2px var(--rf-accent, #4f46e5);
+}
+.rfs-cal-toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 10001;
+  display: flex; align-items: center; gap: 14px; max-width: calc(100% - 32px);
+  padding: 10px 16px; border-radius: 10px;
+  background: var(--rf-text, #1f2433); color: var(--rf-surface, #fff);
+  font-size: 13px; line-height: 1.4;
+  box-shadow: var(--rf-shadow-float, 0 12px 34px rgba(16, 20, 34, .14));
+}
+.rfs-cal-toast button {
+  padding: 0; border: 0; background: none; color: inherit; font: inherit;
+  font-weight: 700; text-decoration: underline; cursor: pointer;
+}
+.rfs-cal-toast button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.rfs-cal-toast--error {
+  background: var(--rf-err-bg, #fee2e2); color: var(--rf-err-fg, #b91c1c);
+  border: 1px solid var(--rf-err-border, #fecaca);
+}

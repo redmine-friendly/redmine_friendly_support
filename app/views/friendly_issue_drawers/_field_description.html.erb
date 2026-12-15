@@ -1,0 +1,15 @@
+<% attrs = friendly_inline_attrs(issue, 'description') %>
+<% full_form = attrs.empty? ? false : attrs['data-rf-mode'] == 'full_form' %>
+<% attrs = {} if full_form %>
+<%= content_tag :div, { class: 'rf-drawer-desc-field', 'data-rf-slot' => 'description' }.merge(attrs) do %>
+  <% if full_form %>
+    <a class="rf-drawer-desc-full" href="<%= edit_issue_path(issue) %>"><%= l(:label_friendly_inline_edit_full_form) %></a>
+  <% end %>
+  <div class="rf-drawer-desc">
+    <% if issue.description.present? %>
+      <%= textilizable(issue, :description, attachments: issue.attachments) %>
+    <% else %>
+      <em><%= l(:label_friendly_drawer_no_description) %></em>
+    <% end %>
+  </div>
+<% end %>

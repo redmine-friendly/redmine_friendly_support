@@ -1,0 +1,167 @@
+<%# Plugin settings. Redmine wraps this in a form and passes `settings`. %>
+<%# Fields must be named settings[...]. Panel stays English by convention. %>
+<div class="box tabular settings">
+  <p>
+    <label for="settings_enabled">Enabled</label>
+    <%= hidden_field_tag 'settings[enabled]', '0', id: nil %>
+    <%= check_box_tag 'settings[enabled]', '1', %w[1 true].include?(settings['enabled'].to_s), id: 'settings_enabled' %>
+    <em class="info">Master switch for the whole plugin. When off, nothing is injected and the endpoints are inert. Enabled by default.</em>
+  </p>
+  <p>
+    <label for="settings_home_page">Home page</label>
+    <% home_choices = [['My page', 'my_page']]
+       home_choices << ['My work', 'my_work'] if RedmineFriendlySupport::HomePageRedirect.my_work_available?
+       home_choices += [['Projects', 'projects'], ['Issues', 'issues'], ['Core welcome page (no redirect)', 'core']] %>
+    <%= select_tag 'settings[home_page]',
+          options_for_select(home_choices, RedmineFriendlySupport::HomePageRedirect.setting),
+          id: 'settings_home_page' %>
+    <em class="info">Where signed-in users land when they open the home page ("/", the Home link). Anonymous users always see the core welcome page. "My work" is offered only when Redmine Friendly My Work is installed and enabled; if it goes away, My page is used. Missing setting means My page.</em>
+  </p>
+  <p>
+    <label for="settings_quick_issue_popup">Quick issue popup</label>
+    <%= hidden_field_tag 'settings[quick_issue_popup]', '0', id: nil %>
+    <%= check_box_tag 'settings[quick_issue_popup]', '1', %w[1 true].include?(settings['quick_issue_popup'].to_s), id: 'settings_quick_issue_popup' %>
+    <em class="info">Turns the topbar "New issue" button into a quick-create popup. When off, the button stays a plain link to the full form.</em>
+  </p>
+  <p>
+    <label for="settings_quick_issue_inline_row">Quick issue inline row</label>
+    <%= hidden_field_tag 'settings[quick_issue_inline_row]', '0', id: nil %>
+    <%= check_box_tag 'settings[quick_issue_inline_row]', '1', %w[1 true].include?(settings['quick_issue_inline_row'].to_s), id: 'settings_quick_issue_inline_row' %>
+    <em class="info">Adds an inline "Add task" row at the top of the issues list (in-project only). Type a subject and press Enter to create it with the default tracker.</em>
+  </p>
+  <p>
+    <label for="settings_drawer_panel">Issue detail drawer</label>
+    <%= hidden_field_tag 'settings[drawer_panel]', '0', id: nil %>
+    <%= check_box_tag 'settings[drawer_panel]', '1', RedmineFriendlySupport.default_on_flag?('drawer_panel'), id: 'settings_drawer_panel' %>
+    <em class="info">Opens an issue's detail in a right-side drawer from the issues list instead of navigating to the full page. When off, rows stay plain links.</em>
+  </p>
+  <p>
+    <label for="settings_live_search">Live topbar search</label>
+    <%= hidden_field_tag 'settings[live_search]', '0', id: nil %>
+    <%= check_box_tag 'settings[live_search]', '1', RedmineFriendlySupport.default_on_flag?('live_search'), id: 'settings_live_search' %>
+    <em class="info">Typing in the topbar search shows matching issues (by #number or subject) and projects the user can see, issues of the current project first. Enter without picking a result still runs the full core search. Enabled by default.</em>
+  </p>
+  <p>
+    <label for="settings_calendar_drag">Calendar drag and drop</label>
+    <%= hidden_field_tag 'settings[calendar_drag]', '0', id: nil %>
+    <%= check_box_tag 'settings[calendar_drag]', '1', %w[1 true].include?(settings['calendar_drag'].to_s), id: 'settings_calendar_drag' %>
+    <em class="info">Lets users drag issues in the calendar to change dates: the start-day chip moves the start date, the due-day chip the due date, a one-day chip both. Only issues whose dates the user may edit can be dragged; every move is saved as a normal issue edit (history, notifications). Desktop only. On by default.</em>
+  </p>
+  <p>
+    <label for="settings_inline_edit">Inline edit in issue list (double-click)</label>
+    <%= hidden_field_tag 'settings[inline_edit]', '0', id: nil %>
+    <%= check_box_tag 'settings[inline_edit]', '1', %w[1 true].include?(settings['inline_edit'].to_s), id: 'settings_inline_edit' %>
+    <em class="info">Lets users double-click the subject, status, assignee or due date cell in the issue list to change it in place. Only fields the user may edit can be changed; every change is saved as a normal issue edit (history, notifications). On by default.</em>
+  </p>
+  <p>
+    <label for="settings_calendar_start_chips">Calendar start chips</label>
+    <%= select_tag 'settings[calendar_start_chips]',
+          options_for_select([['Always show (core behaviour)', 'show'],
+                              ['Toggle for users, start chips shown by default', 'toggle_show'],
+                              ['Toggle for users, due dates only by default', 'toggle_hide']],
+                             RedmineFriendlySupport.calendar_start_chips),
+          id: 'settings_calendar_start_chips' %>
+    <em class="info">Core draws every multi-day issue twice in the calendar (start day and due day). With a toggle, each user can switch to "Due dates only": the start chip is hidden for issues that have a due date (issues without one stay on their start day; one-day issues are unchanged). The choice is stored per user; the option picks the default.</em>
+  </p>
+  <p>
+    <label for="settings_project_overview_member_mode">Project members card</label>
+    <%= select_tag 'settings[project_overview_member_mode]',
+          options_for_select([['Off (core behaviour)', 'off'],
+                              ['Toggle for users, everyone shown by default', 'toggle_all'],
+                              ['Toggle for users, groups only by default', 'toggle_groups']],
+                             RedmineFriendlySupport.member_mode_setting),
+          id: 'settings_project_overview_member_mode' %>
+    <em class="info">Core lists every member of a group again by name next to the group. With a toggle, each user can switch the Members card on the project overview to "Groups": each role shows its groups as expandable buttons (members inside) and only the users who have the role directly. Shown only on projects that have a group member. The choice is stored per user; the option picks the default. Missing setting means "everyone shown by default".</em>
+  </p>
+  <p>
+    <label for="settings_issue_layout">Issue page layout</label>
+    <%= hidden_field_tag 'settings[issue_layout]', '0', id: nil %>
+    <%= check_box_tag 'settings[issue_layout]', '1', %w[1 true].include?(settings['issue_layout'].to_s), id: 'settings_issue_layout' %>
+    <em class="info">On the issue page, shows the properties, subtasks and related issues in a side panel next to the description when there is room, hides empty fields and the duplicate bottom action bar, and collapses the change history behind a button when the Notes tab is selected. Nothing is re-rendered; inline editing plugins keep working. On by default.</em>
+  </p>
+  <p>
+    <label for="settings_quick_comment">Quick comment on the issue page</label>
+    <%= hidden_field_tag 'settings[quick_comment]', '0', id: nil %>
+    <%= check_box_tag 'settings[quick_comment]', '1', %w[1 true].include?(settings['quick_comment'].to_s), id: 'settings_quick_comment' %>
+    <em class="info">A collapsed comment box in the issue history: on top when comments are sorted newest first, below the last comment otherwise. Supports CKEditor, pasted screenshots and @mentions. On by default.</em>
+  </p>
+  <% if RedmineFriendlySupport::QuickComment.legacy_active? %>
+    <p class="warning"><%= l(:text_friendly_quick_comment_legacy) %></p>
+  <% end %>
+  <p>
+    <label for="settings_default_comments_sorting">Default comment order</label>
+    <%= select_tag 'settings[default_comments_sorting]',
+          options_for_select([['Redmine default (oldest first)', ''], ['Oldest first', 'asc'], ['Newest first', 'desc']],
+                             RedmineFriendlySupport.stored_choice('default_comments_sorting', RedmineFriendlySupport::COMMENTS_SORTINGS)),
+          id: 'settings_default_comments_sorting' %>
+    <em class="info">Used for users who have not chosen an order in My account. Users who saved their preferences keep their choice; rake redmine_friendly_support:apply_preference_defaults CONFIRM=1 writes this value to all active users (they can change it afterwards).</em>
+  </p>
+  <p>
+    <label for="settings_default_history_tab">Default history tab</label>
+    <%= select_tag 'settings[default_history_tab]',
+          options_for_select([['Redmine default (Notes)', ''], ['Notes', 'notes'], ['History', 'history'],
+                              ['Property changes', 'properties'], ['Last visited tab', 'last_tab_visited']],
+                             RedmineFriendlySupport.stored_choice('default_history_tab', RedmineFriendlySupport::HISTORY_TABS)),
+          id: 'settings_default_history_tab' %>
+    <em class="info">Default tab of the issue history for users who have not chosen one in My account. Same rules and rake task as the comment order.</em>
+  </p>
+  <p>
+    <label for="settings_project_overview_tiles">Project overview tiles</label>
+    <%= hidden_field_tag 'settings[project_overview_tiles]', '0', id: nil %>
+    <%= check_box_tag 'settings[project_overview_tiles]', '1', %w[1 true].include?(settings['project_overview_tiles'].to_s), id: 'settings_project_overview_tiles' %>
+    <em class="info">Adds clickable tiles for overdue issues and each open status to the project overview. On by default; when off, the card renders nothing.</em>
+  </p>
+  <p>
+    <label for="settings_project_overview_subproject_counts">Subproject badges</label>
+    <%= hidden_field_tag 'settings[project_overview_subproject_counts]', '0', id: nil %>
+    <%= check_box_tag 'settings[project_overview_subproject_counts]', '1', RedmineFriendlySupport.default_on_flag?('project_overview_subproject_counts'), id: 'settings_project_overview_subproject_counts' %>
+    <em class="info">In the project overview Subprojects card, the theme shows "+N" next to a subproject that has its own visible subprojects (direct ones, like the /projects card). Enabled by default.</em>
+  </p>
+  <p>
+    <label for="settings_mypage_stats">My Page stats tiles</label>
+    <%= hidden_field_tag 'settings[mypage_stats]', '0', id: nil %>
+    <%= check_box_tag 'settings[mypage_stats]', '1', RedmineFriendlySupport.default_on_flag?('mypage_stats'), id: 'settings_mypage_stats' %>
+    <em class="info">Adds a "friendly_stats" block to My Page with four clickable count tiles (My open, Overdue, This week, Next week). When off, the block renders nothing.</em>
+  </p>
+  <p>
+    <label for="settings_mypage_due_lists">My Page due lists</label>
+    <%= hidden_field_tag 'settings[mypage_due_lists]', '0', id: nil %>
+    <%= check_box_tag 'settings[mypage_due_lists]', '1', RedmineFriendlySupport.default_on_flag?('mypage_due_lists'), id: 'settings_mypage_due_lists' %>
+    <em class="info">Adds three My Page blocks listing my open issues: Overdue, This week, Next week (users add them via "Add block"). When off, the blocks render nothing. Enabled by default.</em>
+  </p>
+  <p>
+    <label for="settings_mypage_list_count">My Page due lists: rows</label>
+    <%= number_field_tag 'settings[mypage_list_count]', RedmineFriendlySupport.mypage_list_count, min: 1, max: 50, step: 1, required: true, id: 'settings_mypage_list_count' %>
+    <em class="info">Rows shown in each of the three due-list blocks, 1-50 (default: 10). Invalid stored values fall back to 10.</em>
+  </p>
+  <p>
+    <label for="settings_pinned_issues">Pinned issues</label>
+    <%= hidden_field_tag 'settings[pinned_issues]', '0', id: nil %>
+    <%= check_box_tag 'settings[pinned_issues]', '1', RedmineFriendlySupport.default_on_flag?('pinned_issues'), id: 'settings_pinned_issues' %>
+    <em class="info">Logged-in users pin issues (pin button on the issue page, in the drawer and in the issue list context menu) and see them in the "Pinned issues" My Page block, in the theme sidebar and via the "Pinned" query filter. At most 50 per user. Enabled by default.</em>
+  </p>
+  <p>
+    <label for="settings_mypage_default_layout">My Page default layout</label>
+    <%= hidden_field_tag 'settings[mypage_default_layout]', '0', id: nil %>
+    <%= check_box_tag 'settings[mypage_default_layout]', '1', RedmineFriendlySupport.default_on_flag?('mypage_default_layout'), id: 'settings_mypage_default_layout' %>
+    <em class="info">Users who never customised My Page get: stats tiles on top, the three due lists on the left, activity on the right. Users with a saved layout are not affected. Enabled by default.</em>
+  </p>
+  <p>
+    <label for="settings_default_due_date">Default due date</label>
+    <%= hidden_field_tag 'settings[default_due_date]', '0', id: nil %>
+    <%= check_box_tag 'settings[default_due_date]', '1', %w[1 true].include?(settings['default_due_date'].to_s), id: 'settings_default_due_date' %>
+    <em class="info">Sets a missing due date when creating an issue: start date (or today if absent) plus the days below. Explicit dates and existing issues are unchanged. Disable or remove redmine_default_due_date before using this feature.</em>
+  </p>
+  <p>
+    <label for="settings_default_due_date_days">Default due date offset (days)</label>
+    <%= number_field_tag 'settings[default_due_date_days]', settings['default_due_date_days'], min: 1, max: 3650, step: 1, required: true, id: 'settings_default_due_date_days' %>
+    <em class="info">Calendar days, 1-3650 (default: 7). Invalid stored values fall back to 7. Applies only when Default due date and Enabled are on.</em>
+  </p>
+  <p>
+    <label for="settings_after_create">After create</label>
+    <%= select_tag 'settings[after_create]',
+          options_for_select([['Open the new issue', 'redirect'], ['Stay and show a toast', 'stay']], settings['after_create']),
+          id: 'settings_after_create' %>
+    <em class="info">What happens after a quick issue is created: open the new issue, or stay on the page with a confirmation toast.</em>
+  </p>
+</div>

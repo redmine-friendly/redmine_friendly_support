@@ -1,0 +1,12 @@
+<% attrs = friendly_inline_attrs(issue, 'assigned_to_id') %>
+<%= content_tag :div, { class: 'rf-drawer-card-value', 'data-rf-slot' => 'assigned_to_id' }.merge(attrs) do %>
+  <% if issue.assigned_to.nil? && attrs.any? %>
+    <span class="rf-drawer-empty"><%= l(:label_friendly_inline_edit_unassigned) %></span>
+  <% end %>
+  <% if issue.assigned_to %>
+    <div class="rf-drawer-assignee">
+      <span class="rf-avatar" data-name="<%= issue.assigned_to.name %>"></span>
+      <span class="rf-drawer-assignee-name"><%= issue.assigned_to.name %></span>
+    </div>
+  <% end %>
+<% end %>

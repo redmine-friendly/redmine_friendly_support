@@ -1,0 +1,19 @@
+<div class="rf-drawer-section rf-drawer-journals">
+  <div class="rf-drawer-section-label"><%= l(:label_friendly_drawer_comments) %></div>
+  <% if @journals.empty? %>
+    <em><%= l(:label_friendly_drawer_no_comments) %></em>
+  <% else %>
+    <% @journals.each do |journal| %>
+      <div class="rf-journal">
+        <span class="rf-avatar" data-name="<%= journal.user.name %>"></span>
+        <div class="rf-journal-body">
+          <div class="rf-journal-meta">
+            <span class="rf-journal-author"><%= journal.user.name %></span>
+            <span class="rf-journal-time"><%= time_tag(journal.created_on) %></span>
+          </div>
+          <div class="rf-journal-notes"><%= textilizable(journal, :notes) %></div>
+        </div>
+      </div>
+    <% end %>
+  <% end %>
+</div>

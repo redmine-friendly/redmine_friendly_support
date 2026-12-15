@@ -1,0 +1,10 @@
+<% attrs = friendly_inline_attrs(issue, 'due_date') %>
+<%= content_tag :div, { class: 'rf-drawer-card-value', 'data-rf-slot' => 'due_date' }.merge(attrs) do %>
+  <% if issue.due_date.nil? && attrs.any? %>
+    <span class="rf-drawer-empty"><%= l(:label_friendly_inline_edit_no_due_date) %></span>
+  <% end %>
+  <% if issue.due_date %>
+    <% overdue = issue.due_date < User.current.today && !issue.closed? %>
+    <span class="rf-chip<%= ' rf-chip--overdue' if overdue %>"><%= format_date(issue.due_date) %></span>
+  <% end %>
+<% end %>

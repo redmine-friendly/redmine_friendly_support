@@ -1,0 +1,12 @@
+<nav id="friendly-pinned" class="friendly-pinned-nav" hidden aria-label="<%= l(:label_friendly_pinned_issues) %>" data-count="<%= issues.size %>">
+  <%= link_to l(:label_friendly_pinned_issues),
+        issues_path(set_filter: 1, f: ['friendly_pinned', 'status_id'],
+                    op: { 'friendly_pinned' => '=', 'status_id' => '*' },
+                    v: { 'friendly_pinned' => ['1'] }),
+        class: 'rf-fav-head friendly-pinned-head' %>
+  <div class="friendly-pinned-links">
+    <% issues.each do |issue| -%>
+      <a class="rf-fav-link friendly-pinned-link" href="<%= issue_path(issue) %>" title="<%= "#{issue.project.name} - ##{issue.id} #{issue.subject}" %>"><span class="friendly-pinned-icon" aria-hidden="true"></span><span class="rf-fav-name"><%= issue.subject %></span></a>
+    <% end -%>
+  </div>
+</nav>
