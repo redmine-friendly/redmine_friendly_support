@@ -1,6 +1,17 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/redmine-friendly/brand/main/assets/logos/logo-dark.svg">
+  <img alt="Redmine Friendly" src="https://raw.githubusercontent.com/redmine-friendly/brand/main/assets/logos/logo-light.svg" width="260">
+</picture>
+
 # Redmine Friendly Support
 
-Server-side companion of the [Redmine Friendly Theme](https://github.com/redmine-friendly/redmine_friendly_theme) for Redmine 6. A theme can only change how pages look; this plugin adds the features that need a server: creating an issue from a popup, an issue detail panel, editing issue fields in place, pinned issues, live search and more. Every feature has its own switch.
+The companion plugin of the [Redmine Friendly Theme](https://github.com/redmine-friendly/redmine_friendly_theme): create issues from a popup, read them in a side panel and edit them in place.
+
+[![Release](https://img.shields.io/github/v/release/redmine-friendly/redmine_friendly_support?color=C93630)](https://github.com/redmine-friendly/redmine_friendly_support/releases/latest)
+![Redmine 6.0 or newer](https://img.shields.io/badge/Redmine-6.0%2B-142B49)
+[![License: GPL-2.0](https://img.shields.io/github/license/redmine-friendly/redmine_friendly_support?color=52647A)](LICENSE)
+
+A theme can only change how pages look; this plugin adds the features that need a server: creating an issue from a popup, an issue detail panel, editing issue fields in place, pinned issues, live search and more. It is made for Redmine 6 and every feature has its own switch.
 
 ## Features
 
@@ -68,11 +79,11 @@ bundle exec rake redmine_friendly_support:apply_preference_defaults CONFIRM=1 RA
 
 Without `CONFIRM=1` the task only counts the users it would change.
 
-## Upgrading
+## Upgrade
 
 Replace the plugin directory with the new version, precompile assets if you do so, and restart Redmine. Switches that are on by default count as on when they are missing from already saved settings. Read `CHANGELOG.md` first.
 
-## Uninstalling
+## Uninstallation
 
 1. Remove the "Pinned" filter from saved issue queries. Without the plugin Redmine treats it as a column of the issues table and such a query fails.
 2. Delete `plugins/redmine_friendly_support` and restart Redmine.
@@ -82,6 +93,15 @@ To switch everything off without removing the plugin, untick **Enabled** in the 
 ## Endpoints
 
 All plugin endpoints live under `/friendly/...` and are not a REST API: they need a signed-in session and the CSRF token, an API key is not accepted, and JSON is negotiated only with the `Accept` header.
+
+## Related projects
+
+- [Redmine Friendly Theme](https://github.com/redmine-friendly/redmine_friendly_theme): required for the quick issue popup, the inline add row and the issue drawer.
+- [Redmine Friendly Checklists](https://github.com/redmine-friendly/redmine_friendly_checklists): optional. Adds a checklist to the issue drawer and to the quick issue popup, and live search also matches the text of checklist items.
+- [Redmine Friendly My Work](https://github.com/redmine-friendly/redmine_friendly_my_work): optional. The quick issue popup can also create a personal task.
+- [Redmine Friendly Recurring Tasks](https://github.com/redmine-friendly/redmine_friendly_recurring_tasks): optional. The quick issue popup offers the repeat rule.
+
+An optional plugin that is missing or disabled only turns its integration off.
 
 ## Development
 
@@ -97,6 +117,14 @@ JavaScript tests (`test/js/`) use Node.js with jsdom and page fixtures from the 
 RF_THEME_DIR=/path/to/redmine_friendly_theme node --test test/js/*.test.mjs
 ```
 
+## Contributing
+
+Bug reports and ideas are welcome in [issues](https://github.com/redmine-friendly/redmine_friendly_support/issues). Please read the [contributing guide](https://github.com/redmine-friendly/.github/blob/main/CONTRIBUTING.md) first.
+
 ## License
 
 GNU General Public License v2, see `LICENSE`. Copyright notice in `NOTICE`.
+
+---
+
+Part of the [Redmine Friendly](https://github.com/redmine-friendly) ecosystem.
