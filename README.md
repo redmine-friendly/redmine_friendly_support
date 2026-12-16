@@ -19,22 +19,24 @@ The picture uses demo data. The checklist in the panel comes from [Redmine Frien
 
 ## Features
 
+Click a feature to see a picture of it, or look at [all screenshots](https://github.com/redmine-friendly/redmine_friendly_support/blob/main/docs/screenshots.md).
+
 | Feature | What it does | Setting |
 |---|---|---|
-| Quick issue popup | "New issue" opens a small popup (subject, project, tracker, description, more options). "Full form" and validation errors continue in the standard form without losing the typed data. | `quick_issue_popup`, `after_create` |
-| Inline add row | A row above the project issue list: type a subject, press Enter, the issue is created with the default tracker. | `quick_issue_inline_row` |
-| Issue drawer | A click on an issue in a list opens a side panel with status, assignee, due date, description and comments, and a comment box. | `drawer_panel` |
-| Inline editing | Double click edits a field in place in the issue list, in the drawer and on the issue page. The same permission, workflow and validation rules apply as in the standard form; every save writes a history entry and sends the usual notifications; a concurrent change is reported as a conflict. | `inline_edit` |
-| Quick comment | A one-line comment box on the issue page that expands into the editor; the new comment appears without a reload. Works without JavaScript too. | `quick_comment` |
-| Issue page layout | Issue properties in a side panel next to the description, empty fields hidden, change history behind a button, subtasks and related issues limited to open ones until "Show all". | `issue_layout` |
-| Live search | Typing in the header search box shows matching issues (by number or subject) and projects the user can see. Enter still runs the standard search. | `live_search` |
-| Pinned issues | Users pin issues (at most 50, private). Pins show in a My page block, in the issue list filter "Pinned" and in the context menu. | `pinned_issues` |
-| My page blocks | Count tiles (My open, Overdue, This week, Next week) and lists of issues by due date; optional default layout for users without a saved one. | `mypage_stats`, `mypage_due_lists`, `mypage_list_count`, `mypage_default_layout` |
-| Project overview | "Tasks by status" tiles linking to the filtered issue list, counts of nested subprojects, members shown by group. | `project_overview_tiles`, `project_overview_subproject_counts`, `project_overview_member_mode` |
-| Calendar | Drag an issue to another day to change its start or due date; a "Due dates only" toggle hides start-day chips. | `calendar_drag`, `calendar_start_chips` |
-| Default due date | A new issue without a due date gets start date (or today) plus a configurable number of days. | `default_due_date`, `default_due_date_days` |
-| Home page | A signed-in user opening `/` is redirected to My page, the project list or the issue list. | `home_page` |
-| Default comment order and history tab | Defaults for users who have not chosen their own in My account. | `default_comments_sorting`, `default_history_tab` |
+| [Quick issue popup](https://github.com/redmine-friendly/redmine_friendly_support/blob/main/docs/screenshots.md#quick-issue-popup) | "New issue" opens a small popup (subject, project, tracker, description, more options). "Full form" and validation errors continue in the standard form without losing the typed data. | `quick_issue_popup`, `after_create` |
+| [Inline add row](https://github.com/redmine-friendly/redmine_friendly_support/blob/main/docs/screenshots.md#inline-add-row) | A row above the project issue list: type a subject, press Enter, the issue is created with the default tracker. | `quick_issue_inline_row` |
+| [Issue drawer](https://github.com/redmine-friendly/redmine_friendly_support/blob/main/docs/screenshots.md#issue-drawer) | A click on an issue in a list opens a side panel with status, assignee, due date, description and comments, and a comment box. | `drawer_panel` |
+| [Inline editing](https://github.com/redmine-friendly/redmine_friendly_support/blob/main/docs/screenshots.md#inline-editing) | Double click edits a field in place in the issue list, in the drawer and on the issue page. The same permission, workflow and validation rules apply as in the standard form; every save writes a history entry and sends the usual notifications; a concurrent change is reported as a conflict. | `inline_edit` |
+| [Quick comment](https://github.com/redmine-friendly/redmine_friendly_support/blob/main/docs/screenshots.md#quick-comment) | A one-line comment box on the issue page that expands into the editor; the new comment appears without a reload. Works without JavaScript too. | `quick_comment` |
+| [Issue page layout](https://github.com/redmine-friendly/redmine_friendly_support/blob/main/docs/screenshots.md#issue-page-layout) | Issue properties in a side panel next to the description, empty fields hidden, change history behind a button, subtasks and related issues limited to open ones until "Show all". | `issue_layout` |
+| [Live search](https://github.com/redmine-friendly/redmine_friendly_support/blob/main/docs/screenshots.md#live-search) | Typing in the header search box shows matching issues (by number or subject) and projects the user can see. Enter still runs the standard search. | `live_search` |
+| [Pinned issues](https://github.com/redmine-friendly/redmine_friendly_support/blob/main/docs/screenshots.md#pinned-issues) | Users pin issues (at most 50, private). Pins show in a My page block, in the issue list filter "Pinned" and in the context menu. | `pinned_issues` |
+| [My page blocks](https://github.com/redmine-friendly/redmine_friendly_support/blob/main/docs/screenshots.md#my-page-blocks) | Count tiles (My open, Overdue, This week, Next week) and lists of issues by due date; optional default layout for users without a saved one. | `mypage_stats`, `mypage_due_lists`, `mypage_list_count`, `mypage_default_layout` |
+| [Project overview](https://github.com/redmine-friendly/redmine_friendly_support/blob/main/docs/screenshots.md#project-overview) | "Tasks by status" tiles linking to the filtered issue list, counts of nested subprojects, members shown by group. | `project_overview_tiles`, `project_overview_subproject_counts`, `project_overview_member_mode` |
+| [Calendar](https://github.com/redmine-friendly/redmine_friendly_support/blob/main/docs/screenshots.md#calendar) | Drag an issue to another day to change its start or due date; a "Due dates only" toggle hides start-day chips. | `calendar_drag`, `calendar_start_chips` |
+| [Default due date](https://github.com/redmine-friendly/redmine_friendly_support/blob/main/docs/screenshots.md#settings) | A new issue without a due date gets start date (or today) plus a configurable number of days. | `default_due_date`, `default_due_date_days` |
+| [Home page](https://github.com/redmine-friendly/redmine_friendly_support/blob/main/docs/screenshots.md#settings) | A signed-in user opening `/` is redirected to My page, the project list or the issue list. | `home_page` |
+| [Default comment order and history tab](https://github.com/redmine-friendly/redmine_friendly_support/blob/main/docs/screenshots.md#settings) | Defaults for users who have not chosen their own in My account. | `default_comments_sorting`, `default_history_tab` |
 
 The quick issue popup, the inline add row and the issue drawer are drawn by the Redmine Friendly Theme and need it. The default due date, the calendar features, the quick comment, the home page redirect and the pinned issues (issue page button, My page block, filter, context menu) work with any theme.
 
