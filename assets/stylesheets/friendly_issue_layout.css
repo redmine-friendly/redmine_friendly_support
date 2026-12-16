@@ -8,7 +8,7 @@ html.rfs-il-on.rf-nav.rf-projectnav { --rfs-il-top: calc(70px + var(--rf-project
 .rfs-il-hist-none { margin: 0 0 12px; color: var(--rf-text-3, #6b7280); }
 
 .issue.details.rfs-il { display: grid; grid-template-areas: "aside" "main"; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-.rfs-il > .rfs-il-main { grid-area: main; min-width: 0; }
+.rfs-il > .rfs-il-main { grid-area: main; min-width: 0; overflow-wrap: break-word; }
 .rfs-il > .rfs-il-aside { grid-area: aside; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 .rfs-il-aside > .attributes { margin: 0; }
 
@@ -29,10 +29,10 @@ html.rfs-il-wide .rfs-il-aside .attributes .attribute .value { width: auto; floa
 #issue_tree:not(.rfs-il-all) tr.rfs-il-hide, #relations:not(.rfs-il-all) tr.rfs-il-hide { display: none; }
 .rfs-il-more {
   border: 0; background: none; padding: 6px 0 0; cursor: pointer;
-  font: inherit; font-size: 13px; font-weight: 600; color: var(--rf-accent, #2563eb);
+  font: inherit; font-size: 13px; font-weight: 600; color: var(--rf-link, var(--rf-accent, #295ea3));
 }
 .rfs-il-more:hover { text-decoration: underline; }
-.rfs-il-more:focus-visible { outline: 2px solid var(--rf-accent, #2563eb); outline-offset: 2px; border-radius: 4px; }
+.rfs-il-more:focus-visible { outline: 2px solid var(--rf-accent, #142b49); outline-offset: 2px; border-radius: 4px; }
 
 html.rfs-il-wide #content > #history,
 html.rfs-il-wide #content > #update {
@@ -43,10 +43,10 @@ html.rfs-il-wide #content > #update {
 .rfs-il-hist-head h3 { margin: 0; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--rf-text-3, #6b7280); }
 .rfs-il-hist-toggle {
   border: 0; background: none; padding: 2px 4px; cursor: pointer;
-  font: inherit; font-size: 13px; font-weight: 600; color: var(--rf-accent, #2563eb);
+  font: inherit; font-size: 13px; font-weight: 600; color: var(--rf-link, var(--rf-accent, #295ea3));
 }
 .rfs-il-hist-toggle:hover { text-decoration: underline; }
-.rfs-il-hist-toggle:focus-visible { outline: 2px solid var(--rf-accent, #2563eb); outline-offset: 2px; border-radius: 4px; }
+.rfs-il-hist-toggle:focus-visible { outline: 2px solid var(--rf-accent, #142b49); outline-offset: 2px; border-radius: 4px; }
 
 @media print {
   .issue.details.rfs-il { display: block; }

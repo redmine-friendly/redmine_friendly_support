@@ -12,13 +12,13 @@ button.rfs-cal-dueonly {
   background: var(--rf-surface, #fff); color: var(--rf-text-2, #505050);
   font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
 }
-button.rfs-cal-dueonly:hover { border-color: var(--rf-accent, #4f46e5); color: var(--rf-accent, #4f46e5); }
+button.rfs-cal-dueonly:hover { border-color: var(--rf-accent, #142b49); color: var(--rf-link, var(--rf-accent, #295ea3)); }
 button.rfs-cal-dueonly[aria-pressed="true"] {
-  background: var(--rf-accent-soft, #eef2ff); border-color: var(--rf-accent, #4f46e5);
-  color: var(--rf-accent, #4f46e5);
+  background: var(--rf-accent-soft, #e8eef6); border-color: var(--rf-accent, #142b49);
+  color: var(--rf-accent, #142b49);
 }
 button.rfs-cal-dueonly[aria-busy="true"] { cursor: progress; }
-button.rfs-cal-dueonly:focus-visible { outline: 2px solid var(--rf-accent, #4f46e5); outline-offset: 2px; }
+button.rfs-cal-dueonly:focus-visible { outline: 2px solid var(--rf-accent, #142b49); outline-offset: 2px; }
 .rfs-cal-toast.rfs-cal-toast--error {
   position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 10001;
   max-width: calc(100% - 32px); padding: 10px 16px; border-radius: 10px;

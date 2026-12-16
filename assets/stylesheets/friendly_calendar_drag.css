@@ -5,8 +5,8 @@
 .cal div.issue.rfs-cal-dragging { opacity: .45; }
 .cal div.issue.rfs-cal-saving { opacity: .6; pointer-events: none; }
 .cal li.calbody.rfs-cal-drop {
-  background: var(--rf-accent-soft, #eef2ff) !important;
-  box-shadow: inset 0 0 0 2px var(--rf-accent, #4f46e5);
+  background: var(--rf-accent-soft, #e8eef6) !important;
+  box-shadow: inset 0 0 0 2px var(--rf-accent, #142b49);
 }
 .rfs-cal-toast {
   position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 10001;

@@ -14,7 +14,7 @@ table.issues td.rf-ie-ok{animation:rf-ie-ok 1.2s ease-out}
 .rf-ie-toast .rf-ie-act{font-weight:600;text-decoration:underline}
 @media (prefers-reduced-motion:reduce){table.issues td.rf-ie-ok{animation:none}}
 #rf-drawer [data-rf-field]{cursor:pointer;border-radius:6px;position:relative}
-#rf-drawer [data-rf-field]:hover,#rf-drawer [data-rf-field]:focus-visible{background:var(--rf-accent-soft,rgba(79,70,229,.08));outline:none}
+#rf-drawer [data-rf-field]:hover,#rf-drawer [data-rf-field]:focus-visible{background:var(--rf-accent-soft,rgba(20,43,73,.08));outline:none}
 #rf-drawer [data-rf-field]:hover::after,#rf-drawer [data-rf-field]:focus-visible::after{content:"\270E";position:absolute;right:6px;top:4px;font-size:12px;opacity:.6}
 #rf-drawer [data-rf-field].rf-ie-editing{background:none;cursor:auto}
 #rf-drawer [data-rf-field].rf-ie-editing::after{content:none}
@@ -28,18 +28,18 @@ table.issues td.rf-ie-ok{animation:rf-ie-ok 1.2s ease-out}
 .rf-ie-desc button,.rf-ie-html .rf-ie-actions button{min-width:30px;height:28px;padding:0 8px;border:1px solid var(--rf-border,#d1d5db);border-radius:6px;background:var(--rf-surface,#fff);color:var(--rf-text,#1f2937);font:inherit;font-size:13px;cursor:pointer}
 .rf-ie-tools .rf-ie-tool:nth-child(1){font-weight:700}
 .rf-ie-tools .rf-ie-tool:nth-child(2){font-style:italic}
-.rf-ie-desc button:hover{background:var(--rf-accent-soft,rgba(79,70,229,.08))}
+.rf-ie-desc button:hover{background:var(--rf-accent-soft,rgba(20,43,73,.08))}
 .rf-ie-url{flex:1 1 12em;min-width:0;height:28px;box-sizing:border-box;padding:2px 8px;border:1px solid var(--rf-border,#d1d5db);border-radius:6px;font:inherit;font-size:13px}
 .rf-ie-rich,.rf-ie-text{display:block;width:100%;box-sizing:border-box;min-height:120px;margin:0;border:1px solid var(--rf-border,#d1d5db);border-radius:8px;padding:8px 10px;background:var(--rf-surface,#fff);color:var(--rf-text,#1f2937);font:inherit;line-height:1.5;overflow-wrap:anywhere}
 .rf-ie-rich{max-height:60vh;overflow:auto;cursor:text}
 .rf-ie-text{resize:vertical;field-sizing:content;max-height:60vh}
-.rf-ie-rich:focus,.rf-ie-text:focus{outline:2px solid var(--rf-accent,#4f46e5);outline-offset:-1px}
+.rf-ie-rich:focus,.rf-ie-text:focus{outline:2px solid var(--rf-accent,#142b49);outline-offset:-1px}
 .rf-ie-rich p{margin:0 0 .5em}
 .rf-ie-rich ul,.rf-ie-rich ol{margin:0 0 .5em;padding-left:1.5em}
 .rf-ie-rich blockquote{margin:0 0 .5em;padding-left:10px;border-left:3px solid var(--rf-border,#d1d5db)}
 .rf-ie-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
-.rf-ie-desc .rf-ie-save,.rf-ie-html .rf-ie-save{background:var(--rf-accent,#4f46e5);border-color:var(--rf-accent,#4f46e5);color:#fff}
-.rf-ie-desc .rf-ie-save:hover,.rf-ie-html .rf-ie-save:hover{background:var(--rf-accent,#4f46e5);opacity:.9}
+.rf-ie-desc .rf-ie-save,.rf-ie-html .rf-ie-save{background:var(--rf-accent,#142b49);border-color:var(--rf-accent,#142b49);color:#fff}
+.rf-ie-desc .rf-ie-save:hover,.rf-ie-html .rf-ie-save:hover{background:var(--rf-accent,#142b49);opacity:.9}
 #rf-drawer .rf-drawer-empty{display:inline-block;margin-top:6px;color:var(--rf-text-3,#9ca3af);font-style:italic}
 #rf-drawer .rf-drawer-badge .rf-ie-box.rf-ie-flow{display:inline-block;width:auto}
 .rf-ie-html{display:block}
@@ -53,8 +53,8 @@ table.issues td.rf-ie-ok{animation:rf-ie-ok 1.2s ease-out}
 .issue.details div.subject h3.rf-ie-target{display:flow-root}
 .issue.details div.subject h3 .rf-ie-input{font:inherit;height:auto}
 .issue.details .rf-ie-target:empty{display:block;min-height:1.4em;min-width:3em}
-.issue.details .rf-ie-target:hover,.issue.details .rf-ie-target:focus-visible{background:var(--rf-accent-soft,rgba(79,70,229,.08))}
-.issue.details .rf-ie-target:focus-visible{outline:2px solid var(--rf-accent,#4f46e5);outline-offset:1px}
+.issue.details .rf-ie-target:hover,.issue.details .rf-ie-target:focus-visible{background:var(--rf-accent-soft,rgba(20,43,73,.08))}
+.issue.details .rf-ie-target:focus-visible{outline:2px solid var(--rf-accent,#142b49);outline-offset:1px}
 .issue.details .rf-ie-target:hover::after,.issue.details .rf-ie-target:focus-visible::after{content:"\270E";position:absolute;right:6px;top:4px;font-size:12px;opacity:.6}
 .issue.details .rf-ie-target.rf-ie-editing{background:none;cursor:auto}
 .issue.details .rf-ie-target.rf-ie-editing::after{content:none}

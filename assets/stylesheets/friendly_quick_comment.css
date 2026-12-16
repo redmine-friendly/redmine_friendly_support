@@ -9,4 +9,4 @@
 .rfs-qc-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:8px}
 .rfs-qc-hint{margin-right:auto;font-size:12px;color:var(--rf-text-3,#6b7280)}
 .rfs-qc .redmine-ckeditor-wrapper .ck-editor__editable_inline{min-height:80px;max-height:240px;overflow-y:auto}
-#history .journal.rfs-qc-new{background:var(--rf-accent-soft,#eef2ff);box-shadow:inset 3px 0 0 var(--rf-accent,#4f46e5)}
+#history .journal.rfs-qc-new{background:var(--rf-accent-soft,#e8eef6);box-shadow:inset 3px 0 0 var(--rf-accent,#142b49)}

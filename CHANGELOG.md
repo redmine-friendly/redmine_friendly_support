@@ -4,6 +4,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), versions fol
 
 ## [Unreleased]
 
+## [0.26.0] - 2026-12-16
+
+### Changed
+
+- Text buttons and links follow the new theme variable `--rf-link` (theme 0.11.0); with an older theme they use `--rf-accent` as before.
+- Fallback colours for other themes follow the new navy palette.
+
+### Fixed
+
+- Issue page: long text without spaces in the description wraps and no longer runs under the side panel with issue properties.
+
 ## [0.25.0] - 2026-10-27
 
 First public release.
