@@ -30,6 +30,10 @@ The quick issue popup, the inline add row and the issue drawer are drawn by the 
 
 No additional gems and no database tables: the plugin stores its data in plugin settings and user preferences.
 
+## Works well with
+
+Optional: with [redmine_searchable_selectbox](https://github.com/farend/redmine_searchable_selectbox) installed, the project, status and assignee selects in the quick issue popup and in inline editing become searchable.
+
 ## Download
 
 Get the latest release zip (`redmine_friendly_support-X.Y.Z.zip`) from the [releases page](https://github.com/redmine-friendly/redmine_friendly_support/releases/latest). The zip contains the plugin directory, ready to unpack. Alternatively clone this repository; a release is a tag `vX.Y.Z`.
