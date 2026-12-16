@@ -13,6 +13,10 @@ The companion plugin of the [Redmine Friendly Theme](https://github.com/redmine-
 
 A theme can only change how pages look; this plugin adds the features that need a server: creating an issue from a popup, an issue detail panel, editing issue fields in place, pinned issues, live search and more. It is made for Redmine 6 and every feature has its own switch.
 
+![Issue side panel over the issue list with the assignee, due date, description, checklist and a comment box](https://raw.githubusercontent.com/redmine-friendly/redmine_friendly_support/main/docs/images/issue-panel.png)
+
+The picture uses demo data. The checklist in the panel comes from [Redmine Friendly Checklists](https://github.com/redmine-friendly/redmine_friendly_checklists).
+
 ## Features
 
 | Feature | What it does | Setting |
