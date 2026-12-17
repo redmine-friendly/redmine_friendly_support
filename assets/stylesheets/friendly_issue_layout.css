@@ -26,7 +26,27 @@ html.rfs-il-wide .rfs-il-aside .attributes .attribute { display: flex; flex-dire
 html.rfs-il-wide .rfs-il-aside .attributes .attribute .label,
 html.rfs-il-wide .rfs-il-aside .attributes .attribute .value { width: auto; float: none; margin: 0; text-align: left; }
 
-#issue_tree:not(.rfs-il-all) tr.rfs-il-hide, #relations:not(.rfs-il-all) tr.rfs-il-hide { display: none; }
+/* !important: the phone cards of the theme set display on the rows. Print shows everything. */
+@media screen {
+  #issue_tree:not(.rfs-il-all) tr.rfs-il-hide, #relations:not(.rfs-il-all) tr.rfs-il-hide { display: none !important; }
+}
+/* The side panel takes width from these lists. The cells next to the subject do not wrap, so in a
+   narrow column the subject gets a line of its own. Phones are left to the theme. */
+@media screen and (min-width: 901px) {
+  .rfs-il-main > #issue_tree, .rfs-il-main > #relations { container: rfs-il-list / inline-size; }
+}
+@container rfs-il-list (max-width: 800px) {
+  #issue_tree table.issues, #issue_tree table.issues tbody,
+  #relations table.issues, #relations table.issues tbody { display: block; }
+  #issue_tree tr.issue, #relations tr.issue { display: flex; flex-wrap: wrap; align-items: center; position: relative; padding-right: 66px; border-bottom: 1px solid var(--rf-border-soft, #f3f4f8); }
+  #issue_tree tr.issue:last-child, #relations tr.issue:last-child { border-bottom: 0; }
+  #content #issue_tree table.issues tr.issue > td, #content #relations table.issues tr.issue > td { width: auto; border: 0; padding-top: 2px; padding-bottom: 8px; }
+  #content #issue_tree table.issues tr.issue > td.subject, #content #relations table.issues tr.issue > td.subject {
+    flex: 0 0 100%; box-sizing: border-box; padding-top: 8px; padding-bottom: 2px;
+  }
+  #content #issue_tree table.issues tr.issue > td.buttons, #content #relations table.issues tr.issue > td.buttons { position: absolute; top: 8px; right: 6px; padding: 0; line-height: 1; }
+}
+
 .rfs-il-more {
   border: 0; background: none; padding: 6px 0 0; cursor: pointer;
   font: inherit; font-size: 13px; font-weight: 600; color: var(--rf-link, var(--rf-accent, #295ea3));

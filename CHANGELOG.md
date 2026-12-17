@@ -4,6 +4,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), versions fol
 
 ## [Unreleased]
 
+## [0.26.1] - 2026-12-17
+
+### Fixed
+
+- Issue page: subjects of subtasks and related issues no longer break letter by letter in a narrow column. The subject has its own line, with the status, assignee and dates below it.
+- Issue page on phones: closed subtasks and related issues stay hidden behind "Show all" with the cards of the theme.
+
 ## [0.26.0] - 2026-12-16
 
 ### Changed
