@@ -4,6 +4,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), versions fol
 
 ## [Unreleased]
 
+## [0.26.2] - 2026-12-17
+
+### Fixed
+
+- Works with Redmine 7.0. The right column of issue properties no longer has an extra indent there.
+
 ## [0.26.1] - 2026-12-17
 
 ### Fixed

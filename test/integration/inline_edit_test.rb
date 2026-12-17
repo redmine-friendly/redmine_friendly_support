@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require File.expand_path('../../test_helper', __FILE__)
-require 'minitest/mock'
 
 class InlineEditTest < Redmine::IntegrationTest
   fixtures :projects, :users, :email_addresses, :roles, :members,
@@ -16,7 +15,8 @@ class InlineEditTest < Redmine::IntegrationTest
     WorkflowTransition.where(role_id: 1, tracker_id: 1).delete_all
     WorkflowTransition.create!(role_id: 1, tracker_id: 1, old_status_id: 1, new_status_id: 2)
     WorkflowTransition.create!(role_id: 1, tracker_id: 1, old_status_id: 2, new_status_id: 1)
-    Issue.find(1).update_columns(status_id: 1, assigned_to_id: nil, due_date: Date.new(2026, 10, 20))
+    Issue.find(1).update_columns(status_id: 1, assigned_to_id: nil, start_date: nil,
+                                 due_date: Date.new(2026, 10, 20))
   end
 
   def editor(id, field)
@@ -360,11 +360,11 @@ class InlineEditTest < Redmine::IntegrationTest
     other.save!
     real = Issue.method(:find_by)
     calls = 0
-    finder = lambda do |*args|
+    finder = lambda do |*args, **opts|
       calls += 1
-      calls == 1 ? real.call(*args) : nil
+      calls == 1 ? real.call(*args, **opts) : nil
     end
-    body = Issue.stub(:find_by, finder) { with_on { save(1, 'subject', 'Mine', stale) } }
+    body = stub_singleton(Issue, :find_by, finder) { with_on { save(1, 'subject', 'Mine', stale) } }
     assert_response :not_found
     assert_equal 'not_found', body['code']
     assert_nil body['value']

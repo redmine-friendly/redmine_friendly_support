@@ -58,6 +58,9 @@ class InlineEditDescriptionTest < Redmine::IntegrationTest
     detail = Issue.find(1).journals.last.details.detect { |d| d.prop_key == 'description' }
     assert_equal old, detail.old_value
     assert_equal '<p>New <strong>bold</strong></p>', detail.value
+    # Rendering needs the formatter of a CKEditor plugin; without one core prints the markup as text.
+    return unless Redmine::WikiFormatting.format_names.include?('CKEditor')
+
     assert_match %r{<strong>bold</strong>}, body['html']
   end
 

@@ -22,6 +22,8 @@ html.rfs-il-wide .rfs-il-aside > .attributes { position: sticky; top: var(--rfs-
 html.rfs-il-wide .rfs-il-aside .attributes .splitcontent { display: block; }
 html.rfs-il-wide .rfs-il-aside .attributes .splitcontentleft,
 html.rfs-il-wide .rfs-il-aside .attributes .splitcontentright { float: none; width: auto; padding: 0; }
+/* Redmine 7 gives the second column its own class, which adds a margin. */
+html.rfs-il-wide .rfs-il-aside .attributes .splitcontentright { margin-left: 0; }
 html.rfs-il-wide .rfs-il-aside .attributes .attribute { display: flex; flex-direction: column; padding: 4px 0; }
 html.rfs-il-wide .rfs-il-aside .attributes .attribute .label,
 html.rfs-il-wide .rfs-il-aside .attributes .attribute .value { width: auto; float: none; margin: 0; text-align: left; }

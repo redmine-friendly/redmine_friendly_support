@@ -8,7 +8,7 @@
 The companion plugin of the [Redmine Friendly Theme](https://github.com/redmine-friendly/redmine_friendly_theme): create issues from a popup, read them in a side panel and edit them in place.
 
 [![Release](https://img.shields.io/github/v/release/redmine-friendly/redmine_friendly_support?color=C93630)](https://github.com/redmine-friendly/redmine_friendly_support/releases/latest)
-![Redmine 6.0 or newer](https://img.shields.io/badge/Redmine-6.0%2B-142B49)
+![Redmine 6.0, 6.1 and 7.0](https://img.shields.io/badge/Redmine-6.0%20%7C%206.1%20%7C%207.0-142B49)
 [![License: GPL-2.0](https://img.shields.io/github/license/redmine-friendly/redmine_friendly_support?color=52647A)](LICENSE)
 
 **[Documentation](https://redmine-friendly.github.io/support/)**: installation, usage and settings with screenshots.
@@ -44,7 +44,7 @@ The quick issue popup, the inline add row and the issue drawer are drawn by the 
 
 ## Requirements
 
-- Redmine 6.0 or newer (Ruby 3.3, Rails 7.2); developed and tested on 6.1.5 with PostgreSQL
+- Redmine 6.0, 6.1 or 7.0; tested on 6.1.5 and 7.0.4 with PostgreSQL
 - [Redmine Friendly Theme](https://github.com/redmine-friendly/redmine_friendly_theme) for the features listed above; keep the theme and the plugin on releases of the same date
 
 No additional gems and no database tables: the plugin stores its data in plugin settings and user preferences.

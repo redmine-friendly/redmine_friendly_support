@@ -6,7 +6,7 @@ Redmine::Plugin.register :redmine_friendly_support do
   name 'Redmine Friendly Support'
   author 'Michael Kalus'
   description 'Server-side companion for the Friendly theme: quick issue creation and more.'
-  version '0.26.1'
+  version '0.26.2'
   url 'https://github.com/redmine-friendly/redmine_friendly_support'
   author_url 'https://michaelkalus.cz'
   requires_redmine version_or_higher: '6.0'
